@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sila ❤️</title>
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --pink: #ff4d6d;
+            --dark-pink: #c9184a;
+            --gold: #ffb703;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-color);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- Floating Hearts Background --- */
+        .bg-heart {
+            position: fixed;
+            font-size: 20px;
+            color: rgba(255, 77, 109, 0.2);
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Header --- */
+        h1 {
+            margin-top: 40px;
+            color: var(--dark-pink);
+            font-size: 2.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        /* --- Gift Box Styling --- */
+        #gift-container {
+            margin: 50px auto;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .box {
+            width: 120px;
+            height: 100px;
+            background: var(--pink);
+            position: relative;
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .box::before { /* Ribbon */
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .box-lid {
+            width: 140px;
+            height: 30px;
+            background: var(--dark-pink);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            border-radius: 5px;
+            z-index: 2;
+        }
+
+        .shake { animation: shake 0.5s ease-in-out; }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        /* --- Bouquet (Hidden Initially) --- */
+        #bouquet {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: zoomIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .flower-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: -10px;
+        }
+
+        .flower {
+            animation: sway 3s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        .flower:nth-child(2) { animation-delay: 0.5s; }
+        .flower:nth-child(3) { animation-delay: 1s; }
+
+        .petal {
+            width: 40px;
+            height: 40px;
+            background: var(--pink);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .stem {
+            width: 4px;
+            height: 80px;
+            background: #2d6a4f;
+            margin: 0 auto;
+        }
+
+        @keyframes sway {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Letter Section --- */
+        #message {
+            display: none;
+            max-width: 400px;
+            margin: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .tap-instruction {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin: 50px 0;
+            font-weight: bold;
+            color: var(--dark-pink);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Happy Valentine's Day, Sila! ❤️</h1>
+
+    <div id="gift-wrapper">
+        <div id="gift-container" onclick="handleBoxClick()">
+            <div class="box-lid"></div>
+            <div class="box"></div>
+        </div>
+        <p class="tap-instruction" id="tap-text">Tap the gift 3 times to open! ✨</p>
+    </div>
+
+    <div id="bouquet">
+        <div class="flower-group">
+            <div class="flower"><div class="petal"></div><div class="stem"></div></div>
+            <div class="flower" style="margin-top: -20px;"><div class="petal" style="background:#ff758f;"></div><div class="stem"></div></div>
+            <div class="flower"><div class="petal"></div><div class="stem"></div></div>
+        </div>
+        <div style="width: 60px; height: 10px; background: var(--gold); border-radius: 10px; margin-top: -20px;"></div>
+    </div>
+
+    <div id="message">
+        <p>You are my Valentine today, tomorrow, and forever.</p>
+        <p>I may not be there to hand you these flowers, but every petal here carries a piece of my heart.</p>
+        <p style="font-size: 1.2rem; font-weight: bold;">Seni Çok Seviyorum ✨</p>
+    </div>
+
+    <footer id="footer" style="display:none;">Made with love by Catty</footer>
+
+    <script>
+        // Create falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 500);
+
+        // Click logic
+        let clickCount = 0;
+        function handleBoxClick() {
+            clickCount++;
+            const container = document.getElementById('gift-container');
+            const tapText = document.getElementById('tap-text');
+            
+            // Add shake animation
+            container.classList.remove('shake');
+            void container.offsetWidth; // Trigger reflow
+            container.classList.add('shake');
+
+            if (clickCount === 3) {
+                // Reveal the surprise
+                document.getElementById('gift-wrapper').style.display = 'none';
+                document.getElementById('bouquet').style.display = 'flex';
+                document.getElementById('message').style.display = 'block';
+                document.getElementById('footer').style.display = 'block';
+                
+                // Extra celebration: more hearts!
+                for(let i=0; i<20; i++) { setTimeout(createHeart, i*100); }
+            } else {
+                tapText.innerText = (3 - clickCount) + " more taps to go...";
+            }
+        }
+    </script>
+</body>
+</html>
